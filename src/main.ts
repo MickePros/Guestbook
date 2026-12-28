@@ -1,2 +1,3 @@
-// Git test
-// Write your TypeScript code here.
+import { renderApp } from "./render.js";
+
+renderApp();
