@@ -5,11 +5,14 @@ export const guestbook: Guestbook = {
     isEmpty: true
 }
 
-export function addMessage (name: string, post: string): Message | undefined {
-    const validationError = validateMessage();
+export function addMessage (name: string = "", post: string = ""): Message | undefined {
+    const validationError = validateMessage(name, post);
 
     if (validationError !== null) {
-        // todo feedback
+        const errorElement = document.querySelector<HTMLElement>("#form-error");
+        if (errorElement) {
+            errorElement.textContent = `${validationError}`;
+        }
         return undefined;
     }
 
@@ -33,14 +36,18 @@ export function addMessage (name: string, post: string): Message | undefined {
 export function removeMessage () {}
 
 export function getMessages (): Message[] {
-    addMessage("Mikael", "Test");
-    addMessage("Emma", "Hello");
-    addMessage("Adam", "New message");
     return guestbook.messages;
 }
 
-export function validateMessage (): string | null {
-    // todo validate
+export function validateMessage (name: string, message: string): string | null {
+    if (name.trim() === "") {
+        return "Author name cannot be empty!";
+    }
+
+    if (message.trim() === "") {
+        return "Message cannot be empty!";
+    }
+
     return null;
 }
 

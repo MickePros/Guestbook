@@ -52,9 +52,11 @@ export function renderMessages(messageList: Message[] = getMessages()): void {
 
     list.replaceChildren();
 
-    // todo taskcount
+    count.textContent = `${messageList.length}`;
 
-    // todo empty state
+    if (!guestbook.isEmpty) {
+        emptyState.hidden = true;
+    }
 
     for (const message of messageList) {
         list.append(createMessageHtml(message));
@@ -63,8 +65,5 @@ export function renderMessages(messageList: Message[] = getMessages()): void {
 
 export function renderApp(): void {
     renderMessages();
-    if (guestbook.isEmpty) {
-        //renderEmptyMessage();
-    }
     console.log(getMessages);
 }
