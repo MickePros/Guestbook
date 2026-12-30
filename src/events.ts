@@ -31,6 +31,7 @@ export function initializeFormEvents(): void {
                 return;
             }
 
+            // Clear the form fields
             if (nameInput)
                 nameInput.value = "";
             if (messageInput)

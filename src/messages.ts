@@ -33,7 +33,24 @@ export function addMessage (name: string = "", post: string = ""): Message | und
     return message;
 }
 
-export function removeMessage () {}
+export function removeMessage (id: string): void {
+    const index = guestbook.messages.findIndex(
+        (Message) => Message.id === id
+    );
+
+    if (index === -1) {
+        console.log("Message not found!");
+        return;
+    }
+
+    guestbook.messages.splice(index, 1);
+
+    if (guestbook.messages.length === 0) {
+        guestbook.isEmpty = true;
+    }
+    
+    // todo Save guestbook
+}
 
 export function getMessages (): Message[] {
     return guestbook.messages;

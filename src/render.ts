@@ -2,6 +2,7 @@ import type { Message, Guestbook } from "./types.js";
 
 import { 
     getMessages,
+    removeMessage,
     guestbook
 } from "./messages.js";
 
@@ -34,6 +35,13 @@ function createMessageHtml(message: Message): HTMLLIElement {
     remove.className = "button button-danger";
     remove.type = "button";
     remove.textContent = "Delete";
+    remove.setAttribute("aria-label", `Delete ${message.id}`);
+
+    remove.addEventListener("click", () => {
+        removeMessage(message.id);
+
+        renderApp();
+    });
 
     header.append(text, remove);
     body.append(header, post);
@@ -56,6 +64,8 @@ export function renderMessages(messageList: Message[] = getMessages()): void {
 
     if (!guestbook.isEmpty) {
         emptyState.hidden = true;
+    }else {
+        emptyState.hidden = false;
     }
 
     for (const message of messageList) {
@@ -65,5 +75,5 @@ export function renderMessages(messageList: Message[] = getMessages()): void {
 
 export function renderApp(): void {
     renderMessages();
-    console.log(getMessages);
+    console.log(getMessages());
 }
